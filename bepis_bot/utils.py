@@ -19,7 +19,11 @@ def iter_module_specs(path, names=None, prefix=''):
       yield (real_prefix + name, spec)
     return
 
-  for info in pkgutil.iter_modules([path], prefix=prefix):
+  modules = sorted(
+    pkgutil.iter_modules([path], prefix=prefix),
+    key=lambda info: info.name.removeprefix(f'{constants.plugin_prefix}.')
+  )
+  for info in modules:
     yield (
       info.name.removeprefix(f'{constants.plugin_prefix}.'),
       info.module_finder.find_spec(info.name)
@@ -32,4 +36,3 @@ class keydefaultdict(defaultdict):
       raise KeyError(key)
     ret = self[key] = self.default_factory(key)
     return ret
-
