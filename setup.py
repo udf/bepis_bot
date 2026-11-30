@@ -13,18 +13,14 @@ def main():
     description='A plugin based bot framework',
     long_description=long_description,
     long_description_content_type='text/markdown',
-
     url='https://github.com/udf/bepis_bot',
     download_url='https://github.com/udf/bepis_bot',
-
     author='udf',
     author_email='tabhooked@gmail.com',
-
     license='AGPL',
-
     python_requires='>=3.6',
     keywords='telegram telethon bot framework',
-    py_modules=['bepis_bot'],
+    packages=['bepis_bot'],
     install_requires=['telethon']
   )
 
